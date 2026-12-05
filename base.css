@@ -117,11 +117,12 @@ img {
 
 .site-nav {
 	display: flex;
-	gap: 20px;
+	gap: 24px;
 }
 
 .site-nav a {
-	font-size: 0.85rem;
+	font-size: 1rem;
+	font-weight: 500;
 	color: var(--secondaryTextColor);
 	padding: 4px 0;
 	border-bottom: 2px solid transparent;
@@ -268,6 +269,12 @@ img {
 	margin-top: 10px;
 }
 
+.card .work-location {
+	font-size: 0.85rem;
+	color: var(--secondaryTextColor);
+	margin-top: 2px;
+}
+
 .role-dates {
 	font-size: 0.85rem;
 	color: var(--secondaryTextColor);
@@ -295,11 +302,11 @@ img {
 }
 
 #hero .site-nav {
-	gap: 28px;
+	gap: 32px;
 }
 
 #hero .site-nav a {
-	font-size: 1rem;
+	font-size: 1.2rem;
 }
 
 /* About */
