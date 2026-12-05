@@ -269,10 +269,11 @@ img {
 	margin-top: 10px;
 }
 
-.card .work-location {
+.work-location {
 	font-size: 0.85rem;
+	font-weight: 400;
 	color: var(--secondaryTextColor);
-	margin-top: 2px;
+	margin-left: 6px;
 }
 
 .role-dates {
