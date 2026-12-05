@@ -8,50 +8,51 @@
         <meta property="og:image" content="https://xavimoll.com/headshot.jpeg">
         <meta property="og:site_name" content="Xavi Moll - Senior iOS Developer">
         <meta property="og:description" content="Xavi Moll's website.">
-        <link rel="stylesheet" href="base.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap">
+        <link rel="stylesheet" href="/base.css">
         <title>Xavi Moll - Senior iOS Developer</title>
-        <link rel="icon" type="image/jpeg" href="headshot.jpeg"/>
+        <link rel="icon" type="image/jpeg" href="/headshot.jpeg"/>
     </head>
     <body>
         <header id="hero">
             <div class="hero-content">
                 <h1>Xavi Moll</h1>
-                <a class="scroll-arrow" href="#about">
+                <nav class="site-nav">
+                    <a href="/apps/">apps</a>
+                    <a href="/work/">work</a>
+                    <a href="/about/">about</a>
+                </nav>
+                <a class="scroll-arrow" href="#intro">
                     <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 4v16M5 13l7 7 7-7"/>
                     </svg>
                 </a>
             </div>
         </header>
-        <main>
-            <section id="about" class="reveal">
-                <h2>About</h2>
-                <div class="about-text">
-                    <a class="headshot-link" href="headshot.jpeg" target="_blank"><img class="headshot" src="headshot.jpeg"></a>
-                    <p>
-                        I'm a Senior iOS Developer who has been building iOS apps for the past 10+ years. I've worked in a wide variety of companies, from very small teams — even shipping apps completely by myself — to large teams with massive codebases. I've built social media apps, chat apps, enterprise apps, photo/video capture apps, public SDKs, and more. I'm an expert in Swift, UIKit, Core Data, SwiftUI, and Swift Concurrency. I dabble in Objective-C when there's a need for it.
-                    </p>
-                    <p>
-                        I thrive in startup environments where people take ownership, move fast, and help each other out. I’m a get-things-done kind of developer who enjoys taking full ownership of an iOS codebase and making it better every day. I’m always looking for ways to improve the foundations, raise the quality bar, and take the product to the next level.
-                    </p>
-                    <p>
-                        I'm also an independent app developer with apps published on the App Store since 2018. Make sure to check them out <a href="#apps">below</a>!
-                    </p>
-                    <p>
-                        You can see <a href="https://linkedin.com/in/xmollv" target="_blank">where I've worked</a> in the past, follow me on <a rel="me" href="https://mastodon.social/@xmollv" target="_blank">Mastodon</a>, or check out my <a href="https://github.com/xmollv" target="_blank">GitHub</a> profile. And of course, you can always <a href="mailto:xmollv@gmail.com">email me</a>— I love connecting with like-minded people around the world! 👋
-                    </p>
-                </div>
-            </section>
-            <section id="apps">
-                <h2 class="reveal">Indie Apps</h2>
-                <div id="apps-list" class="reveal loading">
-                    <div class="app-row skeleton"><div class="app-icon"></div><div class="app-info"><div></div><div></div><div></div></div></div>
-                    <div class="app-row skeleton"><div class="app-icon"></div><div class="app-info"><div></div><div></div><div></div></div></div>
-                    <div class="app-row skeleton"><div class="app-icon"></div><div class="app-info"><div></div><div></div><div></div></div></div>
-                </div>
+        <main class="home-main">
+            <section id="intro" class="reveal">
+                <p>
+                    I'm a Senior iOS Developer who has been building apps for iPhone, iPad and Mac for over 10 years, from tiny teams to massive codebases.
+                </p>
+                <p>
+                    I also make my own <a href="/apps/">indie apps</a>, have a look at <a href="/work/">where I've worked</a>, or read a bit more <a href="/about/">about me</a>.
+                </p>
             </section>
         </main>
-        <script src="apps.js"></script>
+        <footer class="site-footer">
+            <div class="container">
+                <span>© Xavi Moll</span>
+                <nav>
+                    <a href="https://linkedin.com/in/xmollv" target="_blank">LinkedIn</a>
+                    <a rel="me" href="https://mastodon.social/@xmollv" target="_blank">Mastodon</a>
+                    <a href="https://github.com/xmollv" target="_blank">GitHub</a>
+                    <a href="mailto:xmollv@gmail.com">Email</a>
+                </nav>
+            </div>
+        </footer>
+        <script src="/site.js"></script>
         <script>
             // Fades, shrinks and blurs the name away as the page scrolls past the hero.
             const heroContent = document.querySelector('.hero-content');
@@ -63,17 +64,6 @@
             }
             window.addEventListener('scroll', () => requestAnimationFrame(updateHero), { passive: true });
             updateHero();
-
-            // Reveals each element the first time it scrolls into view.
-            const observer = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.15 });
-            document.querySelectorAll('.reveal').forEach(node => observer.observe(node));
         </script>
     </body>
 </html>
