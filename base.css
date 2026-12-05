@@ -29,7 +29,7 @@
 }
 
 html {
-	font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+	font-family: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
 	font-size: 18px;
 	background-color: var(--backgroundColor);
 	color: var(--textColor);
