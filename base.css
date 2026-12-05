@@ -62,6 +62,39 @@ img {
 	padding: 0 24px;
 }
 
+/* Each app page tints links and buttons with its own color */
+.later {
+	--accent: #0866C7;
+}
+
+.bookie {
+	--accent: #663863;
+}
+
+.laluz {
+	--accent: #08766C;
+}
+
+@media (prefers-color-scheme: dark) {
+	.later {
+		--accent: #83BDFF;
+	}
+
+	.bookie {
+		--accent: #D4A6CF;
+	}
+
+	.laluz {
+		--accent: #77D9C8;
+	}
+
+	.later .button,
+	.bookie .button,
+	.laluz .button {
+		color: #131313;
+	}
+}
+
 /* Header */
 .site-header .container {
 	display: flex;
@@ -213,10 +246,24 @@ img {
 	margin-top: 4px;
 }
 
-.card p:not(.card-meta) {
+.card p:not(.card-meta),
+.card ul {
 	font-size: 0.9rem;
 	color: var(--secondaryTextColor);
 	margin-top: 10px;
+}
+
+.card ul {
+	padding-left: 1.1em;
+}
+
+.card li + li {
+	margin-top: 6px;
+}
+
+.card-detail {
+	font-size: 0.8rem;
+	color: var(--secondaryTextColor);
 }
 
 /* Footer */
