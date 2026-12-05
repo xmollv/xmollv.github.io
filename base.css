@@ -13,7 +13,7 @@
 	--cardBackgroundColor: #FFFFFF;
 	--cardShadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.06);
 	--accent: #0077E6;
-	--headerBackgroundColor: rgba(247, 247, 247, 0.8);
+	--headerShadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,7 +25,7 @@
 		--cardBackgroundColor: #1C1C1E;
 		--cardShadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.3);
 		--accent: #4DA6FF;
-		--headerBackgroundColor: rgba(19, 19, 19, 0.8);
+		--headerShadow: 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.4);
 	}
 }
 
@@ -101,9 +101,8 @@ img {
 	position: sticky;
 	top: 0;
 	z-index: 1;
-	background-color: var(--headerBackgroundColor);
-	-webkit-backdrop-filter: blur(20px);
-	backdrop-filter: blur(20px);
+	background-color: var(--backgroundColor);
+	box-shadow: var(--headerShadow);
 }
 
 .site-header .container {
