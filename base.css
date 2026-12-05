@@ -300,30 +300,14 @@ img {
 	letter-spacing: -0.02em;
 	line-height: 1;
 	text-align: center;
-	animation: name-appear 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 #hero .site-nav {
 	gap: 28px;
-	animation: fade-in 1s ease 0.8s both;
 }
 
 #hero .site-nav a {
 	font-size: 1rem;
-}
-
-@keyframes name-appear {
-	from {
-		opacity: 0;
-		transform: translateY(32px);
-		filter: blur(16px);
-	}
-}
-
-@keyframes fade-in {
-	from {
-		opacity: 0;
-	}
 }
 
 /* About */
@@ -349,20 +333,6 @@ img {
 	margin: 6px 32px 16px 0;
 	border-radius: 24px;
 	box-shadow: var(--cardShadow);
-}
-
-/* Scroll reveal */
-.reveal {
-	opacity: 0;
-	transform: translateY(32px);
-	filter: blur(8px);
-	transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.9s ease;
-}
-
-.reveal.visible {
-	opacity: 1;
-	transform: none;
-	filter: none;
 }
 
 @media (max-width: 600px) {
