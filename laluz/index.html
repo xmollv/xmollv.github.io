@@ -23,8 +23,7 @@
         <meta property="og:image:alt" content="La Luz shows the current electricity price in one giant number above a colour-coded chart of the hours ahead on iPhone.">
         <meta name="apple-itunes-app" content="app-id=6813000139">
         <script>
-            const chosenLanguage = localStorage.getItem('laluz-lang');
-            if (chosenLanguage ? chosenLanguage === 'es' : /^(es|ca)\b/i.test(navigator.language)) {
+            if (/^(es|ca)\b/i.test(navigator.language)) {
                 location.replace('es/');
             }
         </script>
@@ -45,7 +44,6 @@
                 <div class="links">
                     <a class="button" href="https://apps.apple.com/app/id6813000139">App Store</a>
                     <a href="mailto:xmollv@gmail.com?subject=%5BLa%20Luz%5D%20Help">Support</a>
-                    <a href="es/" onclick="localStorage.setItem('laluz-lang', 'es')">Español</a>
                 </div>
             </section>
             <section class="grid">
