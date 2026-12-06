@@ -11,6 +11,9 @@
         <link rel="stylesheet" href="/base.css">
         <link rel="icon" type="image/png" href="appicon.png">
         <link rel="canonical" href="https://xavimoll.com/laluz/">
+        <link rel="alternate" hreflang="en" href="https://xavimoll.com/laluz/">
+        <link rel="alternate" hreflang="es" href="https://xavimoll.com/laluz/es/">
+        <link rel="alternate" hreflang="x-default" href="https://xavimoll.com/laluz/">
         <meta property="og:url" content="https://xavimoll.com/laluz/">
         <meta property="og:type" content="website">
         <meta property="og:title" content="La Luz | The electricity price, right now.">
@@ -19,6 +22,12 @@
         <meta property="og:image" content="https://xavimoll.com/laluz/01-price.jpg">
         <meta property="og:image:alt" content="La Luz shows the current electricity price in one giant number above a colour-coded chart of the hours ahead on iPhone.">
         <meta name="apple-itunes-app" content="app-id=6813000139">
+        <script>
+            const chosenLanguage = localStorage.getItem('laluz-lang');
+            if (chosenLanguage ? chosenLanguage === 'es' : /^(es|ca)\b/i.test(navigator.language)) {
+                location.replace('es/');
+            }
+        </script>
     </head>
     <body class="laluz">
         <header class="site-header">
@@ -36,6 +45,7 @@
                 <div class="links">
                     <a class="button" href="https://apps.apple.com/app/id6813000139">App Store</a>
                     <a href="mailto:xmollv@gmail.com?subject=%5BLa%20Luz%5D%20Help">Support</a>
+                    <a href="es/" onclick="localStorage.setItem('laluz-lang', 'es')">Español</a>
                 </div>
             </section>
             <section class="grid">
