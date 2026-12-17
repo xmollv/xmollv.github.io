@@ -76,6 +76,10 @@ img {
 	--accent: #08766C;
 }
 
+.dashcam {
+	--accent: #D42A20;
+}
+
 @media (prefers-color-scheme: dark) {
 	.later {
 		--accent: #83BDFF;
@@ -89,9 +93,14 @@ img {
 		--accent: #77D9C8;
 	}
 
+	.dashcam {
+		--accent: #FF6A61;
+	}
+
 	.later .button,
 	.bookie .button,
-	.laluz .button {
+	.laluz .button,
+	.dashcam .button {
 		color: #131313;
 	}
 }
