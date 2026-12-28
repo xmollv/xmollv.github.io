@@ -72,8 +72,8 @@ img {
 	--accent: #663863;
 }
 
-.laluz {
-	--accent: #08766C;
+.lucero {
+	--accent: #5A3FC0;
 }
 
 .dashcam {
@@ -89,8 +89,8 @@ img {
 		--accent: #D4A6CF;
 	}
 
-	.laluz {
-		--accent: #77D9C8;
+	.lucero {
+		--accent: #BBA8FF;
 	}
 
 	.dashcam {
@@ -99,7 +99,7 @@ img {
 
 	.later .button,
 	.bookie .button,
-	.laluz .button,
+	.lucero .button,
 	.dashcam .button {
 		color: #131313;
 	}
