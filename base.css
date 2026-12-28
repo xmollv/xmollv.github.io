@@ -80,6 +80,10 @@ img {
 	--accent: #D42A20;
 }
 
+.scoot {
+	--accent: #C9472F;
+}
+
 @media (prefers-color-scheme: dark) {
 	.later {
 		--accent: #83BDFF;
@@ -95,6 +99,10 @@ img {
 
 	.dashcam {
 		--accent: #FF6A61;
+	}
+
+	.scoot {
+		--accent: #F0806A;
 	}
 
 	.later .button,

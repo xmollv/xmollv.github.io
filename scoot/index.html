@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Scoot | Your list, aisle by aisle.</title>
+        <meta name="description" content="A shared grocery list for iPhone that follows the way you walk the store. Sort it once, then just follow the cart. Works with Reminders. No account, no ads.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800;900&display=swap">
+        <link rel="stylesheet" href="cart.css">
+        <link rel="stylesheet" href="store.css">
+        <link rel="icon" type="image/png" href="appicon.png">
+        <link rel="canonical" href="https://xavimoll.com/scoot/">
+        <meta property="og:url" content="https://xavimoll.com/scoot/">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Scoot | Your list, aisle by aisle.">
+        <meta property="og:site_name" content="Scoot">
+        <meta property="og:description" content="A shared grocery list that follows the way you walk the store. There's a cart. It has opinions.">
+        <meta property="og:image" content="https://xavimoll.com/scoot/01-path.jpg">
+        <meta name="apple-itunes-app" content="app-id=6851869053">
+    </head>
+    <body>
+        <header class="top-bar">
+            <a class="home" href="/">Xavi Moll</a>
+            <button class="pill sound">🔇</button>
+            <a class="pill primary" href="https://apps.apple.com/app/id6851869053">App Store</a>
+        </header>
+        <main class="track">
+            <svg class="scenery"></svg>
+            <svg class="road"></svg>
+            <section class="stop hero" style="--stop-sky: #A6DAF9">
+                <div class="copy">
+                    <p class="app-name"><img src="appicon.png" alt="" width="44" height="44">Scoot</p>
+                    <h1>Your list, <mark style="--mark: var(--butter)">aisle by aisle</mark></h1>
+                    <p>A shared grocery list for iPhone that goes the way you walk the store.</p>
+                    <p class="hint"><b>Scroll to go shopping.</b> Or poke the cart. It hates that.</p>
+                </div>
+                <div class="demo phone">
+                    <div class="awning">
+                        <svg viewBox="0 0 320 70">
+                            <path d="M8.0 8L41.8 8L35.6 50A17.8 17.8 0 0 1 0.0 50Z" fill="#F0694F"/>
+                            <path d="M41.8 8L75.6 8L71.1 50A17.8 17.8 0 0 1 35.6 50Z" fill="#FFFDF7"/>
+                            <path d="M75.6 8L109.3 8L106.7 50A17.8 17.8 0 0 1 71.1 50Z" fill="#F0694F"/>
+                            <path d="M109.3 8L143.1 8L142.2 50A17.8 17.8 0 0 1 106.7 50Z" fill="#FFFDF7"/>
+                            <path d="M143.1 8L176.9 8L177.8 50A17.8 17.8 0 0 1 142.2 50Z" fill="#F0694F"/>
+                            <path d="M176.9 8L210.7 8L213.4 50A17.8 17.8 0 0 1 177.8 50Z" fill="#FFFDF7"/>
+                            <path d="M210.7 8L244.5 8L248.9 50A17.8 17.8 0 0 1 213.4 50Z" fill="#F0694F"/>
+                            <path d="M244.5 8L278.2 8L284.5 50A17.8 17.8 0 0 1 248.9 50Z" fill="#FFFDF7"/>
+                            <path d="M278.2 8L312.0 8L320.0 50A17.8 17.8 0 0 1 284.5 50Z" fill="#F0694F"/>
+                            <rect x="8" width="304" height="9" rx="4" fill="#C9482F"/>
+                        </svg>
+                    </div>
+                    <img src="list.jpg" alt="A grocery list in Scoot, with the cart rolling along it" width="560" height="1218">
+                </div>
+            </section>
+
+            <section class="stop" style="--stop-sky: #A9E3A4">
+                <div class="copy">
+                    <h2>Sort it once. <mark style="--mark: var(--sky)">Never zigzag.</mark></h2>
+                    <p>Drag your items into the order you walk the store. Scoot remembers it, so next week's milk goes straight to its place.</p>
+                </div>
+                <div class="demo card floor-plan">
+                    <svg viewBox="0 -18 330 214">
+                        <g class="shelves">
+                            <rect x="48" y="38" width="24" height="112" rx="8" fill="var(--mint)"/>
+                            <rect x="118" y="38" width="24" height="112" rx="8" fill="var(--butter)"/>
+                            <rect x="188" y="38" width="24" height="112" rx="8" fill="var(--sky)"/>
+                            <rect x="258" y="38" width="24" height="112" rx="8" fill="var(--pink)"/>
+                        </g>
+                        <path class="route"/>
+                        <g class="items"></g>
+                        <text x="324" y="192" text-anchor="end" class="floor-label">Checkout</text>
+                        <text x="25" y="192" text-anchor="middle" class="floor-label">Door</text>
+                        <g class="tiny-cart"></g>
+                    </svg>
+                    <div class="card-footer">
+                        <p><b class="steps">412</b> steps</p>
+                        <button class="pill primary sort">Sort it for me</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stop" style="--stop-sky: #FFE483">
+                <div class="copy">
+                    <h2>Two shoppers, <s>two milks</s> <mark style="--mark: var(--sky)">one milk</mark></h2>
+                    <p>It's the list you already share in Reminders. Nobody has to switch apps, and duplicates merge into one. Tap an item!</p>
+                </div>
+                <div class="demo couple">
+                    <div class="mini-phone"><h3>You</h3><ul></ul></div>
+                    <div class="mini-phone"><h3>Them</h3><ul></ul></div>
+                </div>
+            </section>
+
+            <section class="stop" style="--stop-sky: #FFC08A">
+                <div class="copy">
+                    <h2><mark style="--mark: var(--mint)">The usuals,</mark> one tap away</h2>
+                    <p>We all buy the same stuff over and over. What you buy most comes first, so tap whatever's missing. Go on, feed the cart.</p>
+                </div>
+                <div class="demo card">
+                    <div class="shelf"></div>
+                </div>
+            </section>
+
+            <section class="stop" style="--stop-sky: #FFA5B0">
+                <div class="copy">
+                    <h2>One hand on <mark style="--mark: var(--butter)">the cart</mark></h2>
+                    <p>Start shopping and your next items wait on the Lock Screen. Check them off right there.</p>
+                </div>
+                <div class="demo lock-screen">
+                    <p class="lock-date">Saturday, cheese day</p>
+                    <p class="lock-time">9:41</p>
+                    <div class="activity">
+                        <h3>Groceries</h3>
+                        <div class="activity-items"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stop" style="--stop-sky: #C9B2F6">
+                <div class="copy">
+                    <h2>Everything's free. <mark style="--mark: var(--peach)">Carts wear out.</mark></h2>
+                    <p>Every few trips, yours gets more dented and more dramatic. Scoot Pro keeps it shiny, and supports the one human who makes the app.</p>
+                </div>
+                <div class="demo card garage">
+                    <div class="patient"></div>
+                    <div class="condition">
+                        <b class="wear-name">Shiny</b>
+                        <span class="trips">0 trips</span>
+                    </div>
+                    <div class="meter"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="card-footer">
+                        <button class="pill shop">Go shopping</button>
+                        <button class="pill primary feed">Feed it 🧀</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stop night" style="--stop-sky: #2A2C63">
+                <div class="copy">
+                    <h2>That's <mark style="--mark: var(--lilac)">everything!</mark></h2>
+                    <p>Widgets for your Home Screen, a nudge when you arrive at your supermarket, and a cart that sleeps when there's nothing to buy.</p>
+                    <p class="actions">
+                        <a class="pill primary big" href="https://apps.apple.com/app/id6851869053">App Store</a>
+                        <a href="mailto:xmollv@gmail.com?subject=%5BScoot%5D%20Website%20Help">Support</a>
+                        <a href="/legal/privacy-policy">Privacy</a>
+                    </p>
+                </div>
+                <div class="demo receipt">
+                    <h3>SCOOT</h3>
+                    <p class="receipt-note">Your cashier today: a duck</p>
+                    <dl>
+                        <div><dt>Account to create</dt><dd>None</dd></div>
+                        <div><dt>Ads</dt><dd>None</dd></div>
+                        <div><dt>Servers with your list</dt><dd>None</dd></div>
+                        <div><dt>Things in the cart</dt><dd class="cart-total">0</dd></div>
+                        <div><dt>Ducks found</dt><dd class="duck-total">0/6</dd></div>
+                        <div class="total"><dt>TOTAL</dt><dd>FREE</dd></div>
+                    </dl>
+                    <p class="receipt-note">No refunds on cheese</p>
+                </div>
+            </section>
+            <button class="rider"></button>
+        </main>
+        <script src="cart.js"></script>
+        <script src="store.js"></script>
+    </body>
+</html>
