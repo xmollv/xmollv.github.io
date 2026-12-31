@@ -72,7 +72,7 @@ img {
 	--accent: #663863;
 }
 
-.lucero {
+.lux {
 	--accent: #5A3FC0;
 }
 
@@ -93,7 +93,7 @@ img {
 		--accent: #D4A6CF;
 	}
 
-	.lucero {
+	.lux {
 		--accent: #BBA8FF;
 	}
 
@@ -107,7 +107,7 @@ img {
 
 	.later .button,
 	.bookie .button,
-	.lucero .button,
+	.lux .button,
 	.dashcam .button {
 		color: #131313;
 	}
