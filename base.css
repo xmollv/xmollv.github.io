@@ -113,26 +113,149 @@ img {
 	}
 }
 
-/* Header */
-.site-header {
+/* Header: it keeps its height and sticks with only its bottom part on screen, so the content never jumps.
+   Its content sits at the bottom and shrinks to fit that part. Only transforms and opacity change,
+   driven by the scroll position, so the browser can animate it without laying out the page again. */
+.intro {
+	--shrink: 0;
+	--topPadding: 32px;
+	--photoSize: 120;
+	--compactPhotoSize: 44;
+	--photoGap: 28px;
+	--compactPhotoGap: 14px;
+	--titleSize: 76;
+	--compactTitleSize: 22;
+	--subtitleSize: 23;
+	--compactSubtitleSize: 14;
+	--stickDistance: calc((var(--photoSize) - var(--compactPhotoSize)) * 1px + var(--topPadding) - 12px);
+	/* Distance from the bottom of the photo to the bottom of each line of text */
+	--subtitleBottom: calc((var(--photoSize) - var(--titleSize) - var(--subtitleSize) * 1.3) * 0.5px - 4px);
+	--titleBottom: calc(var(--subtitleBottom) + var(--subtitleSize) * 1.3px + 8px);
+	--compactSubtitleBottom: 1px;
+	--compactTitleBottom: 21px;
+	--textShift: calc((var(--compactPhotoSize) - var(--photoSize)) * 1px + var(--compactPhotoGap) - var(--photoGap));
 	position: sticky;
-	top: 0;
+	top: calc(var(--stickDistance) * -1);
 	z-index: 1;
+	display: flex;
+	align-items: flex-end;
+	height: calc(var(--topPadding) + var(--photoSize) * 1px + 12px);
+	padding-bottom: 12px;
 	background-color: var(--backgroundColor);
-	box-shadow: var(--headerShadow);
 }
 
-.site-header .container {
+.intro::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	box-shadow: var(--headerShadow);
+	pointer-events: none;
+	animation-name: show-header-shadow;
+}
+
+.intro-content {
+	position: relative;
 	display: flex;
-	flex-wrap: wrap;
 	align-items: center;
-	justify-content: space-between;
-	gap: 8px 24px;
-	min-height: 72px;
+	gap: var(--photoGap);
+	width: 100%;
+	max-width: 768px;
+	margin: 0 auto;
+	padding: 0 24px;
+}
+
+.intro img {
+	flex: none;
+	width: calc(var(--photoSize) * 1px);
+	height: calc(var(--photoSize) * 1px);
+	object-fit: cover;
+	border-radius: 14%;
+	box-shadow: 0 0 0 1px var(--separatorColor);
+	animation-name: shrink-photo;
+}
+
+.intro h1 {
+	width: max-content;
+	font-size: calc(var(--titleSize) * 1px);
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.04em;
+	white-space: nowrap;
+	animation-name: shrink-title;
+}
+
+.intro .subtitle {
+	width: max-content;
+	margin-top: 8px;
+	font-size: calc(var(--subtitleSize) * 1px);
+	line-height: 1.3;
+	white-space: nowrap;
+	animation-name: shrink-subtitle;
+}
+
+.intro::after,
+.intro img,
+.intro h1,
+.intro .subtitle {
+	transform-origin: left bottom;
+	animation-duration: 1s;
+	animation-timing-function: linear;
+	animation-fill-mode: both;
+	animation-play-state: paused;
+	animation-delay: calc(var(--shrink) * -1s);
+}
+
+@supports (animation-timeline: scroll()) {
+	.intro::after,
+	.intro img,
+	.intro h1,
+	.intro .subtitle {
+		animation-duration: auto;
+		animation-play-state: running;
+		animation-delay: 0s;
+		animation-timeline: scroll(root);
+		animation-range: 0px var(--stickDistance);
+	}
+}
+
+@keyframes shrink-photo {
+	to {
+		transform: scale(calc(var(--compactPhotoSize) / var(--photoSize)));
+	}
+}
+
+@keyframes shrink-title {
+	to {
+		transform: translate(var(--textShift), calc(var(--titleBottom) - var(--compactTitleBottom))) scale(calc(var(--compactTitleSize) / var(--titleSize)));
+	}
+}
+
+@keyframes shrink-subtitle {
+	to {
+		transform: translate(var(--textShift), calc(var(--subtitleBottom) - var(--compactSubtitleBottom))) scale(calc(var(--compactSubtitleSize) / var(--subtitleSize)));
+	}
+}
+
+@keyframes show-header-shadow {
+	0%, 80% {
+		opacity: 0;
+	}
+}
+
+/* App pages align the header with their wider content */
+.app-page .intro-content {
+	max-width: 1248px;
+}
+
+.app-page .intro img {
+	border-radius: 22.5%;
 }
 
 /* App pages show the App Store button in the header once the one in the page heading scrolls away */
 .header-button {
+	position: absolute;
+	right: 24px;
+	bottom: 4px;
 	padding: 6px 16px;
 	font-size: 0.85rem;
 	opacity: 0;
@@ -145,34 +268,9 @@ img {
 	visibility: visible;
 }
 
-.site-name {
-	font-size: 1.2rem;
-	font-weight: 700;
-	color: var(--textColor);
-}
-
-.site-name:hover {
-	text-decoration: none;
-}
-
 /* Page heading */
 .page-heading {
-	padding: 48px 0 56px;
-}
-
-.page-heading h1 {
-	font-size: clamp(3.2rem, 11vw, 6.5rem);
-	font-weight: 700;
-	line-height: 1;
-	letter-spacing: -0.04em;
-}
-
-.page-icon {
-	width: 72px;
-	height: 72px;
-	border-radius: 22.5%;
-	box-shadow: 0 0 0 1px var(--separatorColor), 0 4px 12px rgba(0, 0, 0, 0.12);
-	margin-bottom: 24px;
+	padding: 24px 0 56px;
 }
 
 .subtitle {
@@ -183,7 +281,7 @@ img {
 
 .page-heading p:not(.subtitle) {
 	max-width: 40em;
-	margin-top: 20px;
+	margin-top: 12px;
 	font-size: 1.05rem;
 }
 
@@ -252,69 +350,6 @@ img {
 	max-width: 768px;
 	margin: 0 auto;
 	padding: 0 24px 96px;
-}
-
-/* The header keeps its height and sticks with only its bottom part on screen, so the content never jumps.
-   Its content sits at the bottom and shrinks to fit that part as --shrink goes from 0 to 1. */
-.intro {
-	--shrink: 0;
-	--topPadding: 32px;
-	--photoSize: 120px;
-	--photoGap: 28px;
-	--compactPhotoSize: 44px;
-	--titleSize: clamp(2.4rem, 9vw, 4.2rem);
-	--subtitleSize: clamp(1rem, 5.8vw, 1.3rem);
-	position: sticky;
-	top: calc(var(--compactPhotoSize) - var(--photoSize) - var(--topPadding) + 12px);
-	z-index: 1;
-	display: flex;
-	align-items: flex-end;
-	height: calc(var(--topPadding) + var(--photoSize) + 12px);
-	padding-bottom: 12px;
-	background-color: var(--backgroundColor);
-}
-
-.intro::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	box-shadow: var(--headerShadow);
-	opacity: calc(var(--shrink) * 5 - 4);
-	pointer-events: none;
-}
-
-.intro-content {
-	display: flex;
-	align-items: center;
-	gap: calc(var(--photoGap) + (14px - var(--photoGap)) * var(--shrink));
-	width: 100%;
-	max-width: 768px;
-	margin: 0 auto;
-	padding: 0 24px;
-}
-
-.intro img {
-	flex: none;
-	width: calc(var(--photoSize) + (var(--compactPhotoSize) - var(--photoSize)) * var(--shrink));
-	height: auto;
-	aspect-ratio: 1;
-	object-fit: cover;
-	border-radius: 14%;
-	box-shadow: 0 0 0 1px var(--separatorColor);
-}
-
-.intro h1 {
-	font-size: calc(var(--titleSize) + (1.2rem - var(--titleSize)) * var(--shrink));
-	font-weight: 700;
-	line-height: 1;
-	letter-spacing: calc(-0.04em + 0.03em * var(--shrink));
-}
-
-.intro .subtitle {
-	margin-top: calc(8px - 5px * var(--shrink));
-	font-size: calc(var(--subtitleSize) + (0.8rem - var(--subtitleSize)) * var(--shrink));
-	line-height: 1.3;
-	white-space: nowrap;
 }
 
 .bio p {
@@ -495,12 +530,8 @@ img {
 		padding: 0 16px;
 	}
 
-	.site-header .container {
-		min-height: 56px;
-	}
-
 	.page-heading {
-		padding: 24px 0 40px;
+		padding: 12px 0 40px;
 	}
 
 	.grid {
@@ -534,12 +565,18 @@ img {
 
 	.intro {
 		--topPadding: 20px;
-		--photoSize: 84px;
+		--photoSize: 84;
 		--photoGap: 18px;
+		--titleSize: 43;
+		--subtitleSize: 18;
 	}
 
 	.intro-content {
 		padding: 0 16px;
+	}
+
+	.header-button {
+		right: 16px;
 	}
 
 	.app-list {
@@ -553,5 +590,12 @@ img {
 
 	.role {
 		flex-direction: column;
+	}
+}
+
+/* The button would cover the byline */
+@media (max-width: 350px) {
+	.header-button {
+		display: none;
 	}
 }
