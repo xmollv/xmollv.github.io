@@ -17,13 +17,126 @@
         <link rel="me" href="https://mastodon.social/@xmollv">
     </head>
     <body>
-        <header id="hero">
-            <h1>Xavi Moll</h1>
-            <nav class="site-nav">
-                <a href="/apps/">apps</a>
-                <a href="/work/">work</a>
-                <a href="/about/">about</a>
-            </nav>
+        <header class="intro">
+            <div class="intro-content">
+                <img src="/headshot.jpeg" alt="Xavi Moll" width="120" height="120">
+                <div>
+                    <h1>Xavi Moll</h1>
+                    <p class="subtitle">Senior iOS Developer</p>
+                </div>
+            </div>
         </header>
+        <main class="home">
+            <section class="bio">
+                <p>I've been building software for the past 12 years, mostly focused on iOS development. I've worked in tiny teams where I shipped the whole app myself, and in large teams with massive codebases. I take full ownership of an iOS codebase: Swift, UIKit, SwiftUI, Core Data and Swift Concurrency, plus the CI/CD to ship it.</p>
+                <p>I thrive in startups where people move fast and row in the same direction. I'm available for full-time iOS contract work.</p>
+                <div class="links">
+                    <a class="button" href="mailto:xmollv@gmail.com">Get in touch</a>
+                    <a href="https://linkedin.com/in/xmollv" target="_blank">LinkedIn</a>
+                    <a href="https://github.com/xmollv" target="_blank">GitHub</a>
+                    <a rel="me" href="https://mastodon.social/@xmollv" target="_blank">Mastodon</a>
+                </div>
+            </section>
+            <h2 class="home-title" id="apps">Apps</h2>
+            <section class="app-list">
+                <a class="app later" href="/later/">
+                    <img src="/later/appicon.png" alt="" width="64" height="64">
+                    <div>
+                        <h3>Later</h3>
+                        <p>Save links, articles and videos for later.</p>
+                    </div>
+                </a>
+                <a class="app bookie" href="/bookie/">
+                    <img src="/bookie/appicon.png" alt="" width="64" height="64">
+                    <div>
+                        <h3>Bookie</h3>
+                        <p>A calm, private reading journal.</p>
+                    </div>
+                </a>
+                <a class="app scoot" href="/scoot/">
+                    <img src="/scoot/appicon.png" alt="" width="64" height="64">
+                    <div>
+                        <h3>Scoot</h3>
+                        <p>A grocery list that follows your path through the store.</p>
+                    </div>
+                </a>
+                <a class="app dashcam" href="/dashcam/">
+                    <img src="/dashcam/appicon.png" alt="" width="64" height="64">
+                    <div>
+                        <h3>DashCam</h3>
+                        <p>Turn your iPhone into a dash cam.</p>
+                    </div>
+                </a>
+                <a class="app lux" href="/lux/">
+                    <img src="/lux/appicon.png" alt="" width="64" height="64">
+                    <div>
+                        <h3>Lux</h3>
+                        <p>Spain's hourly electricity prices, at a glance.</p>
+                    </div>
+                </a>
+            </section>
+            <h2 class="home-title" id="career">Career</h2>
+            <ol class="timeline">
+                <li>
+                    <img class="company-logo" src="/career/daze.jpg" alt="" width="56" height="56">
+                    <div>
+                        <h3><a href="https://www.linkedin.com/company/78973940/" target="_blank">Daze</a></h3>
+                        <p class="company-location">New York, United States</p>
+                        <div class="role"><span>Lead iOS Developer</span><span class="role-dates">Jun 2025 – Oct 2026</span></div>
+                        <p class="role-summary">Led the full rewrite of the messaging app from React Native to native Swift and UIKit. Built an infinite canvas that scrolled at 120 FPS while rendering photos, videos, GIFs, drawings, text messages and reactions, with gestures to freely move, pinch and rotate everything on it.</p>
+                    </div>
+                </li>
+                <li>
+                    <img class="company-logo inset" src="/career/here.jpg" alt="" width="56" height="56">
+                    <div>
+                        <h3><a href="https://www.linkedin.com/company/71534278/" target="_blank">Here</a></h3>
+                        <p class="company-location">New York, United States</p>
+                        <div class="role"><span>Lead iOS Developer · dumps.app</span><span class="role-dates">Nov 2023 – Jun 2025</span></div>
+                        <p class="role-summary">Single-handedly built and released the iOS app in Swift 6 and UIKit. It had an infinite canvas for photos, videos, GIFs, drawings and text, plus an in-app camera that applied filters to photos and videos with a real-time preview. Also ran the CI/CD pipeline, tickets and releases.</p>
+                        <div class="role"><span>Senior iOS Developer · here.fm</span><span class="role-dates">Oct 2022 – Nov 2023</span></div>
+                        <p class="role-summary">Built features for a shared canvas where people could text, video chat and watch YouTube together in real time, powered by WebRTC. Migrated the codebase to Swift Concurrency and modernized most of its screens.</p>
+                    </div>
+                </li>
+                <li>
+                    <img class="company-logo" src="/career/komoot.jpg" alt="" width="56" height="56">
+                    <div>
+                        <h3><a href="https://www.linkedin.com/company/1621239/" target="_blank">Komoot</a></h3>
+                        <p class="company-location">Berlin, Germany</p>
+                        <div class="role"><span>Senior iOS Developer</span><span class="role-dates">Mar 2022 – Oct 2022</span></div>
+                        <p class="role-summary">Built a new paywall with several A/B tests running on it, and improved the payments code using StoreKit 2. Also brought the project's warnings down from more than 500 to fewer than 10.</p>
+                    </div>
+                </li>
+                <li>
+                    <img class="company-logo" src="/career/futureworkshops.jpg" alt="" width="56" height="56">
+                    <div>
+                        <h3><a href="https://www.linkedin.com/company/10050295/" target="_blank">Future Workshops</a></h3>
+                        <p class="company-location">Barcelona, Spain</p>
+                        <div class="role"><span>Lead iOS Developer</span><span class="role-dates">Jan 2020 – Mar 2022</span></div>
+                        <p class="role-summary">Built a big part of the iOS app for a no-code platform, where clients designed their own apps on a website and could extend them with plugins. Also maintained and expanded the SDKs clients used to scan documents and extract information from them.</p>
+                        <div class="role"><span>Senior iOS Developer</span><span class="role-dates">Aug 2017 – Jan 2020</span></div>
+                        <p class="role-summary">Worked on an app that scanned documents and extracted structured data from them using Vision, with image filters to correct their color and straighten them. Also built and released an international airport's app, which guided travelers from home to their seat with ride booking and indoor directions.</p>
+                    </div>
+                </li>
+                <li>
+                    <img class="company-logo" src="/career/snackson.jpg" alt="" width="56" height="56">
+                    <div>
+                        <h3><a href="https://www.linkedin.com/company/9446462/" target="_blank">Snackson</a></h3>
+                        <p class="company-location">Barcelona, Spain</p>
+                        <div class="role"><span>iOS Developer</span><span class="role-dates">Sep 2015 – Aug 2017</span></div>
+                        <p class="role-summary">Single-handedly rewrote the existing Cordova app as a native iOS app and released it. Built lots of gamification features that kept people engaged with the content.</p>
+                    </div>
+                </li>
+                <li>
+                    <img class="company-logo" src="/career/mabrian.jpg" alt="" width="56" height="56">
+                    <div>
+                        <h3><a href="https://www.linkedin.com/company/5106812/" target="_blank">Mabrian Technologies</a></h3>
+                        <p class="company-location">Mahón, Spain</p>
+                        <div class="role"><span>Backend Developer</span><span class="role-dates">Feb 2015 – Sep 2015</span></div>
+                        <p class="role-summary">Worked on the backend with Python and Django.</p>
+                    </div>
+                </li>
+            </ol>
+        </main>
+        <script src="/home-page.js"></script>
     </body>
 </html>
